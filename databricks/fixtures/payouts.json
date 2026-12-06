@@ -1,0 +1,63 @@
+{
+  "payouts": [{
+    "actual_paid_date": "2020-03-19T22:47:39.030Z",
+    "confirmation_code": "confirm 123",
+    "consolidated_id": 789,
+    "destination_description": "description",
+    "division": "div 3",
+    "invoices_and_credit_notes": [{
+      "applied_invoice_tms_id": "applied invoice external key",
+      "approved_date": "2020-03-19T22:47:39.030Z",
+      "carrier_data": [
+        {"name": "carrier_data_key_1", "value": "carrier_data_val_1"},
+        {"name": "carrier_data_key_2", "value": "carrier_data_val_2"}
+      ],
+      "carrier_dot_number": "carrier dot number",
+      "carrier_mc_number": "carrier mc number",
+      "carrier_name": "carrier name",
+      "carrier_term_fee_to_triumph": "0.0",
+      "carrier_term_fees_to_payor": "0.0",
+      "carrier_tms_id": "carrier key",
+      "created_date": "2020-03-19T22:47:39.030Z",
+      "credit_note_applied_amount": "0.0",
+      "currency_type": "USD",
+      "factor_id": "a5e8b5ea-16ed-48c5-b9df-056f2cd9acec",
+      "gross_amount": "0.0",
+      "id": "26908056-da54-4d7b-b1ee-5e3b56f32271",
+      "invoice_number": "invoice number",
+      "advance": true,
+      "credit_note": false,
+      "paid_in_full": true,
+      "previously_exported": true,
+      "quickpay": true,
+      "term_fees_refunded": true,
+      "load_tms_id": "load key",
+      "net_amount": "0.0",
+      "net_amount_after_carrier_term_fee": "0.0",
+      "payor_adjustment_amount": "0.0",
+      "payor_term_fee": "0.0",
+      "payout_term_code": "term code",
+      "previously_advanced_amount": "0.0",
+      "reference_number": "reference number",
+      "references": [
+        {"name": "additional_data_key_1", "value": "additional_data_val_1"},
+        {"name": "additional_data_key_2", "value": "additional_data_val_2"}
+      ],
+      "remit_name": "remit name",
+      "requested_due_date": "2020-03-19T22:47:39.030Z",
+      "scheduled_draft_date": "2020-03-19T22:47:39.030Z",
+      "status": "missing_bank",
+      "term_fee_amount": "0.0",
+      "tms_id": "external key",
+      "triumph_carrier_term_fee_amount": "0.0",
+      "triumph_payor_term_fee_amount": "0.0"
+    }],
+    "paid_amount": "0.0",
+    "payment_method_type": "cad_ach",
+    "payout_comment": "comments, comments, and comments",
+    "payout_fee_amount": "0.0",
+    "payout_id": "62137a6d-273d-4b44-924b-97ee4817bce8",
+    "payout_type": "legacy",
+    "transaction_code": "transaction 789"
+  }]
+}

@@ -1,0 +1,82 @@
+{
+  "updates": [
+    {
+      "id": 13525,
+      "created_at": "2023-02-10T18:43:40.261Z",
+      "type": "invoice_received",
+      "load": {
+        "shipments": [
+          {
+            "external_id": "shipment-external-id"
+          }
+        ],
+        "customer": {
+          "external_id": "customer-external-id"
+        },
+        "external_id": "1234567",
+        "load_id": "1234567"
+      },
+      "submissions": [],
+      "documents": []
+    },
+    {
+      "id": 13529,
+      "created_at": "2023-02-10T20:32:30.973Z",
+      "type": "invoice_approved",
+      "load": {
+        "shipments": [
+          {
+            "external_id": "shipment-external-id"
+          }
+        ],
+        "customer": {
+          "external_id": "customer-external-id"
+        },
+        "external_id": "1234567",
+        "load_id": "1234567"
+      },
+      "submissions": [
+        {
+          "id": 123,
+          "external_id": "2ecb47ee-d7eb-4dae-adb5-aabbb"
+        }
+      ],
+      "documents": [
+        {
+          "id": 14458489,
+          "type": "invoice",
+          "submission": {
+            "id": 123,
+            "external_id": "2ecb47ee-d7eb-4dae-adb5-aabbb"
+          },
+          "received_at": "2022-09-14T16:58:26.474Z",
+          "shipments": []
+        }
+      ]
+    },
+    {
+      "id": 13486,
+      "created_at": "2023-02-13T00:00:00.000Z",
+      "type": "invoice_exceptioned",
+      "load": {
+        "shipments": [
+          {
+            "external_id": "14892058"
+          }
+        ],
+        "customer": {
+          "external_id": "4900613169"
+        },
+        "external_id": "9157632617",
+        "load_id": "9291268"
+      },
+      "submissions": [
+        {
+          "id": 123,
+          "external_id": "456"
+        }
+      ],
+      "documents": []
+    }
+  ]
+}

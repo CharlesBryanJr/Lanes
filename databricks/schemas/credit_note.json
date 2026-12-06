@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "credit_note": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "carrier_tms_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "reference_number": {
+          "type": "string"
+        },
+        "gross_amount": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "credit_date": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "currency_type": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "invoice_number": {
+          "type": "string"
+        },
+        "apply_to_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "import_group_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

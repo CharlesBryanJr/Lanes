@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "paperwork_submissions": {
+      "type": "object",
+      "properties": {
+        "submission_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "load_tms_id": {
+          "type": "string"
+        },
+        "shipment_tms_id": {
+          "type": "string"
+        },
+        "document_type": {
+          "type": "string",
+          "enum": [
+            "invoice",
+            "rate_confirmation",
+            "bill_of_lading",
+            "lumper",
+            "other"
+          ]
+        },
+        "file_name": {
+          "type": "string"
+        },
+        "document_reference": {
+          "type": "string"
+        },
+        "submitted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "submission_id",
+        "document_type"
+      ]
+    }
+  }
+}

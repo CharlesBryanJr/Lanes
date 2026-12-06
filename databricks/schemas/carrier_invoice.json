@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "carrier_invoice": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "carrier_tms_id": {
+          "type": "string"
+        },
+        "load_tms_id": {
+          "type": "string"
+        },
+        "imported_status": {
+          "type": "string"
+        },
+        "invoice_number": {
+          "type": "string"
+        },
+        "reference_number": {
+          "type": "string"
+        },
+        "gross_amount": {
+          "type": "string"
+        },
+        "payor_adjustment_amount": {
+          "type": "string"
+        },
+        "referral_additional_fee_amount": {
+          "type": "string"
+        },
+        "net_amount": {
+          "type": "string"
+        },
+        "approved_date": {
+          "type": "string"
+        },
+        "due_date": {
+          "type": "string"
+        },
+        "approved_date_locked": {
+          "type": "boolean"
+        },
+        "term": {
+          "type": "string"
+        },
+        "bank_account_tms_id": {
+          "type": "string"
+        },
+        "currency_type": {
+          "type": "string"
+        },
+        "division": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "term_category_code": {
+          "type": "string"
+        },
+        "status_note": {
+          "type": "string"
+        },
+        "import_group_id": {
+          "type": "string"
+        },
+        "line_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additional_data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

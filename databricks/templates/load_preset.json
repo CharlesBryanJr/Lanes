@@ -1,0 +1,268 @@
+{
+  "tms_id": "50284875",
+  "load_id": "LD4875",
+  "carrier_tms_id": "478484205",
+  "customer": {
+    "tms_id": "fake-tms-id",
+    "name": "Fake Customer",
+    "account_number": "123456"
+  },
+  "canonical_status": "delivered",
+  "total_charges": {
+    "carrier_amount": "200.00",
+    "customer_amount": "225.00",
+    "currency": "USD"
+  },
+  "remaining_charges": {
+    "carrier_amount": "200.00",
+    "currency": "USD"
+  },
+  "line_items": [
+    {
+      "tms_id": "LI110",
+      "description": "Line Haul",
+      "carrier_total": {
+        "amount": "150.00",
+        "currency": "USD"
+      },
+      "customer_total": {
+        "amount": "175.00",
+        "currency": "USD"
+      },
+      "quantity": "5.0",
+      "rate": "2.00",
+      "rate_qualifier": "PM",
+      "type_code": "ABC",
+      "carrier_tms_id": "478484205"
+    },
+    {
+      "tms_id": "LI111",
+      "description": "TONU",
+      "carrier_total": {
+        "amount": "50.00",
+        "currency": "USD"
+      },
+      "customer_total": {
+        "amount": "50.00",
+        "currency": "USD"
+      },
+      "quantity": "1.0",
+      "rate": "50.00",
+      "rate_qualifier": "FR",
+      "type_code": "TONU",
+      "carrier_tms_id": "111446"
+    }
+  ],
+  "distance": {
+    "amount": "100",
+    "units": "miles"
+  },
+  "quantity": 1,
+  "status": "delivered",
+  "tms_created_at": "2023-01-15T19:00:00+02:00",
+  "tms_updated_at": "2023-02-01T19:00:00+02:00",
+  "target_ship_start": "2023-01-30T12:00:00+02:00",
+  "target_ship_end": "2023-02-04T14:00:00+02:00",
+  "actual_shipped_at": "2023-01-30T13:00:00+02:00",
+  "target_delivery_start": "2023-02-04T19:00:00+02:00",
+  "target_delivery_end": "2023-02-04T19:00:00+02:00",
+  "actual_delivered_at": "2023-02-04T19:00:00+02:00",
+  "bounced_at": "2023-02-02T19:00:00+02:00",
+  "origin_address": {
+    "name": "Warehouse A",
+    "line_1": "13 Elmwood Blvd",
+    "line_2": "Suite 300",
+    "city": "Lancaster",
+    "state": "PA",
+    "postal_code": "17602",
+    "country": "USA"
+  },
+  "destination_address": {
+    "name": "Customer Receiving Office",
+    "line_1": "200 E King Street",
+    "line_2": "",
+    "city": "York",
+    "state": "PA",
+    "postal_code": "17403",
+    "country": "USA"
+  },
+  "picks": [
+    {
+      "tms_id": "P2001",
+      "facility_external_id": "WAREA",
+      "shipment_tms_ids": [
+        "1500013"
+      ],
+      "planned_arrival_start": "2023-02-02T19:00:00+02:00",
+      "planned_arrival_end": "2023-02-02T21:00:00+02:00",
+      "planned_arrival_target": "2023-02-02T19:00:00+02:00",
+      "stop_sequence": 1,
+      "appointment_start": "2023-02-02T19:00:00+02:00",
+      "appointment_end": "2023-02-02T21:00:00+02:00",
+      "appointment_type": "scheduled",
+      "original_appointment_start": "2023-02-01T19:00:00+02:00",
+      "original_appointment_end": "2023-02-01T21:00:00+02:00",
+      "rolled_reason": "Tornado",
+      "actual_arrived_at": "2023-02-04T19:00:00+02:00",
+      "actual_departed_at": "2023-02-04T21:00:00+02:00",
+      "late_reasons": [
+        {
+          "code": "code here",
+          "description": "Description for late reason",
+          "entered_at": "2023-02-06T19:00:00+02:00"
+        }
+      ],
+      "notes": "Enter through the west entrance",
+      "address": {
+        "name": "Warehouse B",
+        "line_1": "15 Washington Blvd",
+        "line_2": "Suite 560",
+        "city": "Philadelphia",
+        "state": "PA",
+        "postal_code": "19102",
+        "country": "USA"
+      }
+    }
+  ],
+  "drops": [
+    {
+      "tms_id": "D2001",
+      "facility_external_id": "CUSTO",
+      "shipment_tms_ids": [
+        "1500013"
+      ],
+      "planned_arrival_start": "2023-02-05T19:00:00+02:00",
+      "planned_arrival_end": "2023-02-05T21:00:00+02:00",
+      "planned_arrival_target": "2023-02-05T19:00:00+02:00",
+      "stop_sequence": 2,
+      "appointment_start": "2023-02-05T19:00:00+02:00",
+      "appointment_end": "2023-02-05T21:00:00+02:00",
+      "appointment_type": "scheduled",
+      "original_appointment_start": "2023-02-03T19:00:00+02:00",
+      "original_appointment_end": "2023-02-03T21:00:00+02:00",
+      "rolled_reason": "Truck wouldn't start",
+      "actual_arrived_at": "2023-02-06T19:00:00+02:00",
+      "actual_departed_at": "2023-02-06T21:00:00+02:00",
+      "late_reasons": [
+        {
+          "code": "Code here",
+          "description": "Description for late reason",
+          "entered_at": "2023-02-06T19:00:00+02:00"
+        }
+      ],
+      "notes": "635 has construction",
+      "address": {
+        "name": "Warehouse C",
+        "line_1": "1503 King Bvld",
+        "line_2": "Suite 980",
+        "city": "Grantley",
+        "state": "PA",
+        "postal_code": "17403",
+        "country": "USA"
+      }
+    }
+  ],
+  "require_pod": false,
+  "require_weight_ticket": false,
+  "require_customer_rate_confirmation": false,
+  "require_originals": false,
+  "pro_number": "123123",
+  "brokered": false,
+  "mode": "truck",
+  "freight_class": "201",
+  "memo": "Please note something",
+  "delivery_number": "1",
+  "ppe": "ppe",
+  "quote_number": "2",
+  "load_note": "Check for the stamp",
+  "payables_note": "Check for another stamp",
+  "quickpay": true,
+  "days_to_pay": 2,
+  "office": "northwest",
+  "sales_rep": "brian",
+  "business_unit": "managed transportation",
+  "priority": "Tier 1",
+  "blind": false,
+  "rush": false,
+  "high_value": true,
+  "bounce_reason": "Meteor Hit Truck",
+  "booked_at": "2023-01-05T19:00:00+02:00",
+  "shipped_items": [
+    {
+      "tms_id": "S00020",
+      "description": "Raw materials",
+      "class_name": "400",
+      "item_type": "CARTON",
+      "nmfc": "82270",
+      "hazardous_material": false,
+      "quantity": "2.0",
+      "value": {
+        "amount": "1000.00"
+      },
+      "weight": {
+        "amount": "10.0",
+        "units": "pounds"
+      },
+      "width": "10.0",
+      "height": "12.0",
+      "length": "20.0"
+    }
+  ],
+  "shipments": [
+    {
+      "tms_id": "1500013",
+      "shipment_id": "SO123"
+    }
+  ],
+  "weight": {
+    "amount": "1000.0",
+    "units": "pounds"
+  },
+  "equipment_type": "dry_van",
+  "equipment_length": {
+    "amount": "53",
+    "units": "feet"
+  },
+  "equipment_width": {
+    "amount": "8",
+    "units": "feet"
+  },
+  "equipment_height": {
+    "amount": "10",
+    "units": "feet"
+  },
+  "volume": {
+    "amount": "320.0",
+    "units": "cubic_feet"
+  },
+  "load_description": "Raw Material from Lancaster to York",
+  "load_requirements": [
+    {
+      "description": "straps",
+      "value": "2",
+      "data": {
+        "shipper/consignee": "C",
+        "note": "lock it like it's hot"
+      }
+    },
+    {
+      "description": "lock",
+      "value": "1",
+      "data": {
+        "shipper/consignee": "C",
+        "note": "lock it like it's hot"
+      }
+    }
+  ],
+  "is_ltl": false,
+  "assigned_tractor_number": "2911",
+  "assigned_trailer_number": "00012",
+  "division": "USD",
+  "references": [
+    {
+      "name": "type",
+      "type": "carrier_visible_detail",
+      "value": "TL"
+    }
+  ]
+}

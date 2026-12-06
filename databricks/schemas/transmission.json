@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "transmission": {
+      "type": "object",
+      "properties": {
+        "transmission_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "inbound",
+            "outbound"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "reference_number": {
+          "type": "string"
+        },
+        "record_type": {
+          "type": "string"
+        },
+        "record_tms_id": {
+          "type": "string"
+        },
+        "transmitted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "load_documents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "type": {
+                "type": "string"
+              },
+              "hubtran_type_name": {
+                "type": "string"
+              },
+              "proof_of_delivery": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "string"
+              },
+              "received_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "fingerprint": {
+                "type": "string"
+              },
+              "pages": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "png_url": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "load": {
+                "type": "object",
+                "properties": {
+                  "external_id": {
+                    "type": "string"
+                  },
+                  "scraped_carrier_invoice": {
+                    "type": "object"
+                  }
+                }
+              },
+              "submission": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer"
+                  },
+                  "external_id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "shipments": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "carrier": {
+                "type": "object",
+                "properties": {
+                  "external_id": {
+                    "type": "string"
+                  }
+                }
+              },
+              "visibility": {
+                "type": "object",
+                "properties": {
+                  "carrier": {
+                    "type": "boolean"
+                  },
+                  "customer": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "transmission_id",
+        "direction"
+      ]
+    }
+  }
+}

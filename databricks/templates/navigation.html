@@ -1,0 +1,21 @@
+<header class="app-header">
+  <div class="app-header-inner">
+    <a class="app-brand" href="/"{% if request.path == '/' %} aria-current="page"{% endif %}>CharlesTMS</a>
+    <nav class="app-nav" aria-label="Main navigation">
+      {% for path, label in (
+        ('/triumph-auth', 'Triumph Auth'),
+        ('/request-dispositions', 'Request Dispositions'),
+        ('/carriers', 'Carriers'),
+        ('/loads', 'Loads'),
+        ('/shipments', 'Shipments'),
+        ('/transmissions', 'Transmissions'),
+        ('/paperwork-submissions', 'Paperwork Submissions'),
+        ('/carrier-invoices', 'Carrier Invoices'),
+        ('/payouts', 'Payouts'),
+        ('/invoice-drafts', 'Invoice Drafts')
+      ) %}
+        <a href="{{ path }}"{% if request.path == path %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+</header>

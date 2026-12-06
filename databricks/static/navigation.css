@@ -1,0 +1,55 @@
+.app-header {
+  background: #202022;
+  border-bottom: 1px solid #414145;
+  color: #e0e0e3;
+  color-scheme: dark;
+}
+
+.app-header-inner {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+}
+
+.app-brand {
+  display: inline-block;
+  margin-block: .65rem .3rem;
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.app-nav {
+  display: flex;
+  gap: .2rem;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #737378 #202022;
+  padding-block: .25rem .4rem;
+}
+
+.app-nav a {
+  flex: 0 0 auto;
+  padding: .4rem .65rem;
+  border: 1px solid transparent;
+  border-radius: .45rem;
+  color: #c3c3c9;
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.app-brand:hover { color: #b9d9d4; }
+.app-nav a:hover { background: #2c2c2f; color: #e0e0e3; }
+.app-nav a[aria-current="page"] {
+  background: #283632;
+  border-color: #46615b;
+  color: #b9d9d4;
+}
+
+.app-header a:focus-visible {
+  outline: 2px solid #9ac9c2;
+  outline-offset: -2px;
+}

@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Carrier": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "tms_id": { "type": "string" },
+        "alternate_id": { "type": ["string", "null"] },
+        "dba_name": { "type": ["string", "null"] },
+        "active": { "type": ["boolean", "string", "null"] },
+        "held": { "type": ["boolean", "null"] },
+        "company_address": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": ["string", "null"] },
+            "line_1": { "type": ["string", "null"] },
+            "line_2": { "type": ["string", "null"] },
+            "city": { "type": ["string", "null"] },
+            "state": { "type": ["string", "null"] },
+            "postal_code": { "type": ["string", "null"] },
+            "country": { "type": ["string", "null"] }
+          }
+        },
+        "carrier_remit_address": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": ["string", "null"] },
+            "line_1": { "type": ["string", "null"] },
+            "line_2": { "type": ["string", "null"] },
+            "city": { "type": ["string", "null"] },
+            "state": { "type": ["string", "null"] },
+            "postal_code": { "type": ["string", "null"] },
+            "country": { "type": ["string", "null"] }
+          }
+        },
+        "factor": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": ["string", "null"] }
+          }
+        },
+        "scacs": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] }
+        },
+        "mc_numbers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "dot_numbers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "duns_numbers": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] }
+        },
+        "tax_ids": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] }
+        },
+        "labels": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] }
+        },
+        "payments_network_contacts": {
+          "type": ["array", "null"],
+          "items": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": ["string", "null"] },
+              "type": { "type": ["string", "null"] },
+              "emails": {
+                "type": ["array", "null"],
+                "items": { "type": ["string", "null"] }
+              },
+              "phone_numbers": {
+                "type": ["array", "null"],
+                "items": { "type": ["string", "null"] }
+              },
+              "fax_numbers": {
+                "type": ["array", "null"],
+                "items": { "type": ["string", "null"] }
+              }
+            }
+          }
+        },
+        "primary_contact": { "type": ["string", "null"] },
+        "contact_emails": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] }
+        },
+        "phone_numbers": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] }
+        },
+        "fax_numbers": {
+          "type": ["array", "null"],
+          "items": { "type": ["string", "null"] }
+        },
+        "ein": { "type": ["string", "null"] },
+        "status_note": { "type": ["string", "null"] },
+        "days_to_pay": { "type": ["number", "null"] },
+        "division": { "type": ["string", "null"] },
+        "category": { "type": ["string", "null"] },
+        "quickpay_allowed": { "type": ["boolean", "null"] },
+        "quickpay_audit_label": { "type": ["boolean", "null"] },
+        "default_payout_term_code": { "type": ["string", "null"] },
+        "references": {
+          "type": ["array", "null"],
+          "items": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": ["string", "null"] },
+              "type": { "type": ["string", "null"] },
+              "value": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "payment_strategy": { "type": ["string", "null"] },
+        "assigned_factor_id": { "type": ["string", "null"] },
+        "additional_data": {
+          "type": ["array", "null"],
+          "items": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "properties": {
+              "field": { "type": ["string", "null"] },
+              "value": { "type": ["string", "null"] },
+              "type": { "type": ["number", "null"] }
+            }
+          }
+        },
+        "remit_address": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "properties": {
+            "name": { "type": ["string", "null"] },
+            "line_1": { "type": ["string", "null"] },
+            "line_2": { "type": ["string", "null"] },
+            "city": { "type": ["string", "null"] },
+            "state": { "type": ["string", "null"] },
+            "postal_code": { "type": ["string", "null"] },
+            "country": { "type": ["string", "null"] }
+          }
+        }
+      }
+    }
+  }
+}

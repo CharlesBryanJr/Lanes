@@ -1,0 +1,23 @@
+{
+  "imported_status": "available_for_payment",
+  "tms_id": "ID12345",
+  "carrier_tms_id": "ID12345",
+  "load_tms_id": "c",
+  "invoice_number": "d",
+  "reference_number": "e",
+  "gross_amount": "100.00",
+  "payor_adjustment_amount": "100.00",
+  "net_amount": "100.00",
+  "approved_date": "2023-01-02T04:00:00Z",
+  "due_date": "2023-01-03T04:00:00Z",
+  "term": "h",
+  "bank_account_tms_id": "i",
+  "currency_type": "USD",
+  "division": null,
+  "term_category_code": "k",
+  "status_note": "m",
+  "import_group_id": "n",
+  "line_items": [{"amount": "4.00", "description": "o"}],
+  "referral_additional_fee_amount": "100.00",
+  "references": [{"name": "p", "value": "q", "type": "broker_visible_detail"}]
+}

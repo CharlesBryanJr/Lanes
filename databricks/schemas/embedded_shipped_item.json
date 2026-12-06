@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "EmbeddedShippedItem": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "class_name": {
+          "type": "string"
+        },
+        "item_type": {
+          "type": "string"
+        },
+        "nmfc": {
+          "type": "string"
+        },
+        "hazardous_material": {
+          "type": "boolean"
+        },
+        "quantity": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "string"
+              },
+              "units": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "width": {
+          "type": "string"
+        },
+        "height": {
+          "type": "string"
+        },
+        "length": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

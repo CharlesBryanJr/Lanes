@@ -1,0 +1,32 @@
+{
+  "tms_id": "50284878",
+  "shipment_id": "ABC124498",
+  "status": "delivered",
+  "tms_created_at": "2024-01-12T16:17:20Z",
+  "tms_updated_at": "2024-01-14T18:38:48Z",
+  "target_ship_start": "2024-01-16T06:38:39Z",
+  "target_ship_end": "2024-01-18T13:03:06Z",
+  "actual_shipped_at": "2024-01-25T02:04:48Z",
+  "target_delivery_start": "2024-01-29T08:04:00Z",
+  "target_delivery_end": "2024-02-03T23:13:43Z",
+  "actual_delivered_at": "2024-02-04T14:53:45Z",
+  "quantity": 25,
+  "weight": {"amount": "100.00", "units": "kilograms"},
+  "customer_mode": "customer_mode",
+  "owner": "owner",
+  "origin_address": {"name": "Origin", "line_1": "123 Origin St", "line_2": null, "city": "Dallas", "state": "TX", "postal_code": "76001", "country": "USA"},
+  "destination_address": {"name": "Destination", "line_1": "345 Destination Ave", "line_2": null, "city": "Dallas", "state": "TX", "postal_code": "76001", "country": "USA"},
+  "customer": {"tms_id": "customer-external-id", "name": "customer id", "account_number": "customer-account-number"},
+  "loads": [{"tms_id": "load-external-id", "load_id": "load-id"}],
+  "charges": {"amount": "100.00", "currency": "USD"},
+  "line_items": [
+    {"tms_id": "line-item-external-id", "description": "Description of Line Item", "total": {"amount": "1000.00", "currency": "USD"}, "quantity": "25.00", "rate": "40.00", "rate_qualifier": "per_load", "type_code": "type_code"}
+  ],
+  "shipped_items": [
+    {"tms_id": "shipped-item-external-id", "description": "Shipped Item", "class_name": "class_name", "item_type": "item_type", "nmfc": "nmfc", "hazardous_material": false, "quantity": "25.00", "weight": {"amount": "100.00", "units": "kilograms"}, "width": "10.00", "height": "8.00", "length": "24.00 "}
+  ],
+  "references": [
+    {"name": "Pro Number", "value": "Value1, Value2"},
+    {"name": "Example Reference 2", "value": "Value3"}
+  ]
+}

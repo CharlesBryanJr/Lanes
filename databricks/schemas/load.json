@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "load": {
+      "type": "object",
+      "properties": {
+        "ExternalLoadKey": {
+          "type": "string"
+        },
+        "ExternalPayeeKey": {
+          "type": "string"
+        },
+        "LoadStatusId": {
+          "type": "number"
+        },
+        "ReferenceNo": {
+          "type": "string"
+        },
+        "PickupDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "OriginName": {
+          "type": "string"
+        },
+        "OriginAddress1": {
+          "type": "string"
+        },
+        "OriginAddress2": {
+          "type": "string"
+        },
+        "OriginCity": {
+          "type": "string"
+        },
+        "OriginState": {
+          "type": "string"
+        },
+        "OriginPostalCode": {
+          "type": "string"
+        },
+        "OriginCountry": {
+          "type": "string"
+        },
+        "DeliveryDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "DestinationConsignee": {
+          "type": "string"
+        },
+        "DestinationAddress1": {
+          "type": "string"
+        },
+        "DestinationAddress2": {
+          "type": "string"
+        },
+        "DestinationCity": {
+          "type": "string"
+        },
+        "DestinationState": {
+          "type": "string"
+        },
+        "DestinationPostalCode": {
+          "type": "string"
+        },
+        "DestinationCountry": {
+          "type": "string"
+        },
+        "Distance": {
+          "type": "number"
+        },
+        "DistanceUnits": {
+          "type": "number"
+        },
+        "TotalWeight": {
+          "type": "number"
+        },
+        "WeightUnitTypeId": {
+          "type": "number"
+        },
+        "EquipmentType": {
+          "type": "number"
+        },
+        "Volume": {
+          "type": "number"
+        },
+        "VolumeUnits": {
+          "type": "number"
+        },
+        "LoadDescription": {
+          "type": "string"
+        },
+        "LTLFlag": {
+          "type": "boolean"
+        },
+        "AssignedTractorNumber": {
+          "type": "string"
+        },
+        "AssignedTrailerNumber": {
+          "type": "string"
+        },
+        "Division": {
+          "type": "string"
+        },
+        "LineItems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ChargeTypeId": {
+                "type": "number"
+              },
+              "Description": {
+                "type": "string"
+              },
+              "Amount": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "ChargeTypeId",
+              "Description",
+              "Amount"
+            ]
+          }
+        },
+        "AdditionalData": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Field": {
+                "type": "string"
+              },
+              "Value": {
+                "type": "string"
+              },
+              "Type": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "Stops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Consignee": {
+                "type": "string"
+              },
+              "Sequence": {
+                "type": "string"
+              },
+              "Address1": {
+                "type": "string"
+              },
+              "Address2": {
+                "type": "string"
+              },
+              "City": {
+                "type": "string"
+              },
+              "State": {
+                "type": "string"
+              },
+              "PostalCode": {
+                "type": "string"
+              },
+              "Country": {
+                "type": "string"
+              },
+              "StopDeliveryDate": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "ExpectedDeliveryDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ExternalLoadKey",
+        "ExternalPayeeKey",
+        "LoadStatusId",
+        "ReferenceNo",
+        "PickupDate",
+        "OriginName",
+        "OriginAddress1",
+        "OriginCity",
+        "OriginState",
+        "OriginPostalCode",
+        "DeliveryDate",
+        "DestinationConsignee",
+        "DestinationAddress1",
+        "DestinationCity",
+        "DestinationState",
+        "DestinationPostalCode"
+      ]
+    }
+  }
+}

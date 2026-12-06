@@ -1,0 +1,794 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Load": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "load_id": {
+          "type": "string"
+        },
+        "carrier_tms_id": {
+          "type": "string"
+        },
+        "customer": {
+          "type": "object",
+          "properties": {
+            "tms_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "account_number": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "canonical_status": {
+          "type": "string"
+        },
+        "total_charges": {
+          "type": "object",
+          "properties": {
+            "carrier_amount": {
+              "type": "string"
+            },
+            "customer_amount": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "remaining_charges": {
+          "type": "object",
+          "properties": {
+            "carrier_amount": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "line_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "carrier_total": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "customer_total": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "quantity": {
+                "type": "string"
+              },
+              "rate": {
+                "type": "string"
+              },
+              "rate_qualifier": {
+                "type": "string"
+              },
+              "type_code": {
+                "type": "string"
+              },
+              "carrier_tms_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "distance": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "units": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tms_created_at": {
+          "type": "string"
+        },
+        "tms_updated_at": {
+          "type": "string"
+        },
+        "target_ship_start": {
+          "type": "string"
+        },
+        "target_ship_end": {
+          "type": "string"
+        },
+        "actual_shipped_at": {
+          "type": "string"
+        },
+        "target_delivery_start": {
+          "type": "string"
+        },
+        "target_delivery_end": {
+          "type": "string"
+        },
+        "actual_delivered_at": {
+          "type": "string"
+        },
+        "bounced_at": {
+          "type": "string"
+        },
+        "origin_address": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "line_1": {
+              "type": "string"
+            },
+            "line_2": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "country_code": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "destination_address": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "line_1": {
+              "type": "string"
+            },
+            "line_2": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "country_code": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "picks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "facility_external_id": {
+                "type": "string"
+              },
+              "shipment_tms_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "planned_arrival_start": {
+                "type": "string"
+              },
+              "planned_arrival_end": {
+                "type": "string"
+              },
+              "planned_arrival_target": {
+                "type": "string"
+              },
+              "stop_sequence": {
+                "type": "number"
+              },
+              "appointment_start": {
+                "type": "string"
+              },
+              "appointment_end": {
+                "type": "string"
+              },
+              "appointment_type": {
+                "type": "string"
+              },
+              "original_appointment_start": {
+                "type": "string"
+              },
+              "original_appointment_end": {
+                "type": "string"
+              },
+              "rolled_reason": {
+                "type": "string"
+              },
+              "actual_arrived_at": {
+                "type": "string"
+              },
+              "actual_departed_at": {
+                "type": "string"
+              },
+              "late_reasons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "entered_at": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "notes": {
+                "type": "string"
+              },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "line_1": {
+                    "type": "string"
+                  },
+                  "line_2": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "postal_code": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "country_code": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "drops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "facility_external_id": {
+                "type": "string"
+              },
+              "shipment_tms_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "planned_arrival_start": {
+                "type": "string"
+              },
+              "planned_arrival_end": {
+                "type": "string"
+              },
+              "planned_arrival_target": {
+                "type": "string"
+              },
+              "stop_sequence": {
+                "type": "number"
+              },
+              "appointment_start": {
+                "type": "string"
+              },
+              "appointment_end": {
+                "type": "string"
+              },
+              "appointment_type": {
+                "type": "string"
+              },
+              "original_appointment_start": {
+                "type": "string"
+              },
+              "original_appointment_end": {
+                "type": "string"
+              },
+              "rolled_reason": {
+                "type": "string"
+              },
+              "actual_arrived_at": {
+                "type": "string"
+              },
+              "actual_departed_at": {
+                "type": "string"
+              },
+              "late_reasons": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "description": {
+                      "type": "string"
+                    },
+                    "entered_at": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "notes": {
+                "type": "string"
+              },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "line_1": {
+                    "type": "string"
+                  },
+                  "line_2": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "postal_code": {
+                    "type": "string"
+                  },
+                  "country": {
+                    "type": "string"
+                  },
+                  "country_code": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "require_pod": {
+          "type": "boolean"
+        },
+        "require_weight_ticket": {
+          "type": "boolean"
+        },
+        "require_customer_rate_confirmation": {
+          "type": "boolean"
+        },
+        "require_originals": {
+          "type": "boolean"
+        },
+        "pro_number": {
+          "type": "string"
+        },
+        "brokered": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "freight_class": {
+          "type": "string"
+        },
+        "memo": {
+          "type": "string"
+        },
+        "delivery_number": {
+          "type": "string"
+        },
+        "ppe": {
+          "type": "string"
+        },
+        "quote_number": {
+          "type": "string"
+        },
+        "load_note": {
+          "type": "string"
+        },
+        "payables_note": {
+          "type": "string"
+        },
+        "quickpay": {
+          "type": "boolean"
+        },
+        "days_to_pay": {
+          "type": "number"
+        },
+        "office": {
+          "type": "string"
+        },
+        "sales_rep": {
+          "type": "string"
+        },
+        "business_unit": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "blind": {
+          "type": "boolean"
+        },
+        "rush": {
+          "type": "boolean"
+        },
+        "high_value": {
+          "type": "boolean"
+        },
+        "bounce_reason": {
+          "type": "string"
+        },
+        "booked_at": {
+          "type": "string"
+        },
+        "shipped_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "class_name": {
+                "type": "string"
+              },
+              "item_type": {
+                "type": "string"
+              },
+              "nmfc": {
+                "type": "string"
+              },
+              "hazardous_material": {
+                "type": "boolean"
+              },
+              "quantity": {
+                "type": "string"
+              },
+              "value": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "weight": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "units": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "amount": {
+                        "type": "string"
+                      },
+                      "units": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "width": {
+                "type": "string"
+              },
+              "height": {
+                "type": "string"
+              },
+              "length": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "shipments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "shipment_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "weight": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "string"
+                  },
+                  "units": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "string"
+                },
+                "units": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "equipment_type": {
+          "type": "string"
+        },
+        "equipment_length": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "units": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "equipment_width": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "units": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "equipment_height": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "units": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "volume": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "string"
+                  },
+                  "units": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "object",
+              "properties": {
+                "amount": {
+                  "type": "string"
+                },
+                "units": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
+        "load_description": {
+          "type": "string"
+        },
+        "load_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "shipper/consignee": {
+                    "type": "string"
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "is_ltl": {
+          "type": "boolean"
+        },
+        "assigned_tractor_number": {
+          "type": "string"
+        },
+        "assigned_trailer_number": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "network_submission": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document_requirements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "document_requirements": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

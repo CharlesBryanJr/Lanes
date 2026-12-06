@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "payouts": {
+      "type": "object",
+      "properties": {
+        "actual_paid_date": {
+          "type": "string"
+        },
+        "confirmation_code": {
+          "type": "string"
+        },
+        "consolidated_id": {
+          "type": "integer"
+        },
+        "destination_description": {
+          "type": "string"
+        },
+        "division": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "invoices_and_credit_notes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "applied_invoice_tms_id": {
+                "type": "string"
+              },
+              "approved_date": {
+                "type": "string"
+              },
+              "carrier_data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "carrier_dot_number": {
+                "type": "string"
+              },
+              "carrier_mc_number": {
+                "type": "string"
+              },
+              "carrier_name": {
+                "type": "string"
+              },
+              "carrier_term_fee_to_triumph": {
+                "type": "string"
+              },
+              "carrier_term_fees_to_payor": {
+                "type": "string"
+              },
+              "carrier_tms_id": {
+                "type": "string"
+              },
+              "created_date": {
+                "type": "string"
+              },
+              "credit_note_applied_amount": {
+                "type": "string"
+              },
+              "currency_type": {
+                "type": "string"
+              },
+              "factor_id": {
+                "type": "string"
+              },
+              "gross_amount": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "invoice_number": {
+                "type": "string"
+              },
+              "advance": {
+                "type": "boolean"
+              },
+              "credit_note": {
+                "type": "boolean"
+              },
+              "paid_in_full": {
+                "type": "boolean"
+              },
+              "previously_exported": {
+                "type": "boolean"
+              },
+              "quickpay": {
+                "type": "boolean"
+              },
+              "term_fees_refunded": {
+                "type": "boolean"
+              },
+              "load_tms_id": {
+                "type": "string"
+              },
+              "net_amount": {
+                "type": "string"
+              },
+              "net_amount_after_carrier_term_fee": {
+                "type": "string"
+              },
+              "payor_adjustment_amount": {
+                "type": "string"
+              },
+              "payor_term_fee": {
+                "type": "string"
+              },
+              "payout_term_code": {
+                "type": "string"
+              },
+              "previously_advanced_amount": {
+                "type": "string"
+              },
+              "reference_number": {
+                "type": "string"
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "remit_name": {
+                "type": "string"
+              },
+              "requested_due_date": {
+                "type": "string"
+              },
+              "scheduled_draft_date": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "term_fee_amount": {
+                "type": "string"
+              },
+              "tms_id": {
+                "type": "string"
+              },
+              "triumph_carrier_term_fee_amount": {
+                "type": "string"
+              },
+              "triumph_payor_term_fee_amount": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "paid_amount": {
+          "type": "string"
+        },
+        "payment_method_type": {
+          "type": "string"
+        },
+        "payout_comment": {
+          "type": "string"
+        },
+        "payout_fee_amount": {
+          "type": "string"
+        },
+        "payout_id": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "payout_type": {
+          "type": "string"
+        },
+        "transaction_code": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "payout_id"
+      ]
+    }
+  }
+}

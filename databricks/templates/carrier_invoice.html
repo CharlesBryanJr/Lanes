@@ -1,0 +1,179 @@
+{% extends "carriers.html" %}
+{% set carrier_invoice_page = true %}
+{% block page_title %}Carrier Invoices{% endblock %}
+{% block content %}
+<main>
+  <div class="page-heading"><h1>Carrier Invoices</h1></div>
+  <section class="panel" aria-labelledby="invoice-title">
+    <div class="panel-heading">
+      <h2 id="invoice-title">Submit to Triumph sandbox</h2>
+      <button type="button" id="sample">Load sample invoice</button>
+    </div>
+    <form id="invoice-form">
+      <div class="fields load-core">
+        {% for key, label in (
+          ('imported_status', 'Imported status'), ('tms_id', 'Invoice TMS ID'),
+          ('carrier_tms_id', 'Carrier TMS ID'), ('load_tms_id', 'Load TMS ID'),
+          ('invoice_number', 'Invoice number'), ('reference_number', 'Reference number'),
+          ('gross_amount', 'Gross amount'), ('payor_adjustment_amount', 'Payor adjustment amount'),
+          ('net_amount', 'Net amount'), ('approved_date', 'Approved date'), ('due_date', 'Due date'),
+          ('term', 'Term'), ('bank_account_tms_id', 'Bank account TMS ID'), ('currency_type', 'Currency'),
+          ('division', 'Division'), ('term_category_code', 'Term category code'),
+          ('status_note', 'Status note'), ('import_group_id', 'Import group ID'),
+          ('referral_additional_fee_amount', 'Referral additional fee amount')
+        ) %}
+        <div>
+          <label>{{ label }} <input name="{{ key }}" {% if key in ('tms_id', 'carrier_tms_id') %}required{% endif %}></label>
+          {% if key == 'division' %}<label><input type="checkbox" id="null-division">Send division as null</label>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% for group, name, columns in (
+        ('line_items', 'Line items', (('amount', 'Amount'), ('description', 'Description'))),
+        ('references', 'References', (('name', 'Name'), ('value', 'Value'), ('type', 'Type')))
+      ) %}
+      <fieldset class="load-core">
+        <legend>{{ name }}</legend>
+        <div id="{{ group }}"></div>
+        <button type="button" data-add="{{ group }}">Add {{ 'line item' if group == 'line_items' else 'reference' }}</button>
+        <template id="{{ group }}-template">
+          <div class="item">
+            <div class="fields">
+              {% for key, label in columns %}<label>{{ label }} <input data-field="{{ key }}"></label>{% endfor %}
+            </div>
+            <button type="button" data-remove>Remove {{ 'line item' if group == 'line_items' else 'reference' }}</button>
+          </div>
+        </template>
+      </fieldset>
+      {% endfor %}
+      <div class="form-actions">
+        <button class="primary" id="submit-invoice">Send to sandbox</button>
+      </div>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+  <section class="panel" aria-labelledby="disposition-title">
+    <div class="panel-heading"><h2 id="disposition-title">Check request disposition</h2></div>
+    <form id="disposition-form">
+      <label class="name-field">Request ID <input id="request-id" required maxlength="36"></label>
+      <button id="check-request">Check status</button>
+    </form>
+    <p id="disposition-status" role="status"></p>
+  </section>
+</main>
+<script type="module">
+  const carrierId = {{ carrier_tms_id | tojson }};
+  const form = document.getElementById('invoice-form');
+  const divisionNull = document.getElementById('null-division');
+  const groups = ['line_items', 'references'];
+  const requestId = document.getElementById('request-id');
+  const status = document.getElementById('status');
+  const dispositionStatus = document.getElementById('disposition-status');
+  const submit = document.getElementById('submit-invoice');
+  const sample = document.getElementById('sample');
+  const check = document.getElementById('check-request');
+  form.elements.namedItem('carrier_tms_id').value = carrierId;
+
+  function addItem(group, values = {}) {
+    const item = document.getElementById(group + '-template').content.firstElementChild.cloneNode(true);
+    for (const field of item.querySelectorAll('[data-field]')) {
+      field.value = values[field.dataset.field] ?? '';
+    }
+    item.querySelector('[data-remove]').onclick = () => item.remove();
+    document.getElementById(group).append(item);
+  }
+
+  for (const button of form.querySelectorAll('[data-add]')) {
+    button.onclick = () => addItem(button.dataset.add);
+  }
+  divisionNull.onchange = () => {
+    form.elements.namedItem('division').disabled = divisionNull.checked;
+  };
+
+  function fillInvoice(invoice) {
+    for (const field of form.querySelectorAll('input[name]')) {
+      field.value = invoice[field.name] ?? '';
+    }
+    divisionNull.checked = invoice.division === null;
+    divisionNull.onchange();
+    for (const group of groups) {
+      document.getElementById(group).replaceChildren();
+      for (const item of invoice[group] ?? []) addItem(group, item);
+    }
+  }
+
+  function readInvoice() {
+    const invoice = Object.fromEntries([...new FormData(form)].filter(([, value]) => value !== ''));
+    if (divisionNull.checked) invoice.division = null;
+    for (const group of groups) {
+      const items = [...document.getElementById(group).children].map(item => Object.fromEntries(
+        [...item.querySelectorAll('[data-field]')]
+          .map(field => [field.dataset.field, field.value]).filter(([, value]) => value !== '')
+      ));
+      if (items.length) invoice[group] = items;
+    }
+    return invoice;
+  }
+
+  function post(action, body) {
+    return fetch(`/api/carrier-invoices/${action}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+  }
+
+  sample.onclick = async () => {
+    sample.disabled = submit.disabled = true;
+    try {
+      const response = await fetch('/api/carrier-invoices/sample');
+      if (!response.ok) throw new Error('Could not load the sample invoice.');
+      const invoice = await response.json();
+      if (carrierId) invoice.carrier_tms_id = carrierId;
+      fillInvoice(invoice);
+      status.textContent = 'Sample loaded. Review the invoice before sending.';
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      sample.disabled = submit.disabled = false;
+    }
+  };
+
+  form.onsubmit = async event => {
+    event.preventDefault();
+    const invoice = readInvoice();
+    sample.disabled = submit.disabled = true;
+    status.textContent = 'Sending to Triumph sandbox…';
+    try {
+      const response = await post('submit', invoice);
+      const result = await response.json();
+      if (result.request_id) requestId.value = result.request_id;
+      if (!response.ok) throw new Error(result.error || 'Could not send the invoice.');
+      status.textContent = 'Triumph accepted the request for processing. Check its disposition for the outcome.';
+      dispositionStatus.textContent = '';
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      sample.disabled = submit.disabled = false;
+    }
+  };
+
+  document.getElementById('disposition-form').onsubmit = async event => {
+    event.preventDefault();
+    check.disabled = true;
+    dispositionStatus.textContent = 'Checking disposition…';
+    try {
+      const response = await post('disposition', { request_id: requestId.value.trim() });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Could not check the request.');
+      dispositionStatus.textContent = result.status === 'not_reported'
+        ? 'Triumph has not reported a disposition for this request.'
+        : `Triumph disposition: ${result.status}`;
+    } catch (error) {
+      dispositionStatus.textContent = error.message;
+    } finally {
+      check.disabled = false;
+    }
+  };
+</script>
+{% endblock %}

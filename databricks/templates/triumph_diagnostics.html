@@ -1,0 +1,148 @@
+{% extends "carriers.html" %}
+{% set diagnostics_page = true %}
+{% set title = 'Triumph Authentication' if auth_test else 'Request Dispositions' %}
+{% block page_title %}{{ title }}{% endblock %}
+{% block content %}
+<main>
+  <div class="page-heading"><h1>{{ title }}</h1></div>
+  <section class="panel" aria-labelledby="check-title">
+    <div class="panel-heading"><h2 id="check-title">{{ 'Test signed request' if auth_test else 'Look up request IDs' }}</h2></div>
+    <form id="diagnostic-form">
+      {% if not auth_test %}
+      <label>Request IDs, one per line<textarea id="request-ids" rows="5" required></textarea></label>
+      {% endif %}
+      <div class="form-actions"><button id="run" class="primary">{{ 'Test authentication' if auth_test else 'Check dispositions' }}</button></div>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+  {% if not auth_test %}
+  <section class="panel" aria-labelledby="saved-title">
+    <div class="panel-heading"><h2 id="saved-title">Saved request IDs</h2></div>
+    <div class="table-wrap" role="region" aria-labelledby="saved-title" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">Recorded at</th><th scope="col">Request ID</th><th scope="col">Source</th><th scope="col">Lookup</th></tr></thead>
+        <tbody id="saved-requests"></tbody>
+      </table>
+    </div>
+  </section>
+  {% endif %}
+  <section class="panel" aria-labelledby="history-title">
+    <div class="panel-heading"><h2 id="history-title">Lakebase history</h2></div>
+    <div class="table-wrap" role="region" aria-labelledby="history-title" tabindex="0">
+      <table>
+        <thead>
+          <tr><th scope="col">Checked at</th><th scope="col">Request ID</th>
+            {% if auth_test %}<th scope="col">HTTP status</th><th scope="col">Outcome</th>
+            {% else %}<th scope="col">Disposition</th><th scope="col">Details</th>{% endif %}
+          </tr>
+        </thead>
+        <tbody id="history"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script type="module">
+  const authTest = {{ auth_test | tojson }};
+  const endpoint = '/api/triumph/' + (authTest ? 'auth-test' : 'request-dispositions');
+  const button = document.getElementById('run');
+  const status = document.getElementById('status');
+  const history = document.getElementById('history');
+  const requestIds = document.getElementById('request-ids');
+
+  function selectedIds() {
+    return [...new Set(requestIds.value.split(/\r?\n/).map(id => id.trim()).filter(Boolean))];
+  }
+
+  function showSavedRequests(records) {
+    const list = document.getElementById('saved-requests');
+    list.replaceChildren();
+    if (!records.length) {
+      const cell = list.insertRow().insertCell();
+      cell.colSpan = 4;
+      cell.textContent = 'No saved request IDs.';
+      return;
+    }
+    for (const record of records) {
+      const row = list.insertRow();
+      for (const value of [record.recorded_at, record.request_id, record.source]) {
+        row.insertCell().textContent = value;
+      }
+      const add = document.createElement('button');
+      add.type = 'button';
+      add.textContent = 'Add to lookup';
+      add.setAttribute('aria-label', `Add request ${record.request_id} to lookup`);
+      add.onclick = () => {
+        const ids = selectedIds();
+        if (!ids.includes(record.request_id)) {
+          if (ids.length >= 100) {
+            status.textContent = 'A lookup can contain up to 100 request IDs.';
+            return;
+          }
+          requestIds.value = [...ids, record.request_id].join('\n');
+        }
+        requestIds.focus();
+      };
+      row.insertCell().append(add);
+    }
+  }
+
+  async function showHistory() {
+    const response = await fetch(endpoint);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Could not load Lakebase history.');
+    if (!authTest) showSavedRequests(data.saved_requests);
+    history.replaceChildren();
+    for (const record of data.records) {
+      const row = history.insertRow();
+      const cells = authTest
+        ? [record.checked_at, record.request_id, record.http_status, record.outcome]
+        : [record.checked_at, record.request_id, record.status];
+      for (const cell of cells) row.insertCell().textContent = cell ?? '—';
+      if (!authTest) {
+        const cell = row.insertCell();
+        if (record.details) {
+          const disclosure = document.createElement('details');
+          const summary = document.createElement('summary');
+          summary.textContent = 'View response';
+          const body = document.createElement('pre');
+          body.textContent = JSON.stringify(record.details, null, 2);
+          disclosure.append(summary, body);
+          cell.append(disclosure);
+        } else {
+          cell.textContent = '—';
+        }
+      }
+    }
+  }
+
+  document.getElementById('diagnostic-form').onsubmit = async event => {
+    event.preventDefault();
+    button.disabled = true;
+    status.textContent = 'Checking with Triumph…';
+    let result;
+    try {
+      const body = authTest ? {} : { request_ids: selectedIds() };
+      const response = await fetch(endpoint, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+      });
+      result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'The check failed.');
+      status.textContent = authTest
+        ? `Authentication check ${result.outcome}. Request ID ${result.request_id}.`
+        : `Saved ${result.records.length} disposition check(s).`;
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      if (result?.request_id || result?.lookup_request_id) {
+        try {
+          await showHistory();
+        } catch (error) {
+          status.textContent += ' ' + error.message;
+        }
+      }
+      button.disabled = false;
+    }
+  };
+  showHistory().catch(error => { status.textContent = error.message; });
+</script>
+{% endblock %}

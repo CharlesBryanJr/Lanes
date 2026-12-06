@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "customer_invoice": {
+      "type": "object",
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "customer_tms_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "load_tms_id": {
+          "type": "string"
+        },
+        "shipment_tms_id": {
+          "type": "string"
+        },
+        "reference_number": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "issue_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "due_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "gross_amount": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "net_amount": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "line_items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LineItem"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "invoice_number",
+        "customer_tms_id"
+      ]
+    }
+  }
+}

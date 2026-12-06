@@ -1,0 +1,16 @@
+command: ["gunicorn", "--config", "gunicorn.conf.py", "app:app"]
+env:
+  - name: PGHOST
+    value: "YOUR_LAKEBASE_HOST"
+  - name: ENDPOINT_NAME
+    value: "projects/YOUR_PROJECT/branches/YOUR_BRANCH/endpoints/YOUR_ENDPOINT"
+  - name: PGDATABASE
+    value: "databricks_postgres"
+  - name: PGSSLMODE
+    value: "require"
+  - name: TRIUMPH_BASE_URL
+    value: "https://sandbox.api.triumph.io"
+  - name: TRIUMPH_ACCESS_ID
+    valueFrom: access-id
+  - name: TRIUMPH_PRIVATE_KEY_PEM
+    valueFrom: private-key-pem

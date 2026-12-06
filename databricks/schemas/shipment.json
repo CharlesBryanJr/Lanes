@@ -1,0 +1,345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "shipment": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "shipment_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tms_created_at": {
+          "type": "string"
+        },
+        "tms_updated_at": {
+          "type": "string"
+        },
+        "target_ship_start": {
+          "type": "string"
+        },
+        "target_ship_end": {
+          "type": "string"
+        },
+        "actual_shipped_at": {
+          "type": "string"
+        },
+        "target_delivery_start": {
+          "type": "string"
+        },
+        "target_delivery_end": {
+          "type": "string"
+        },
+        "actual_delivered_at": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "weight": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "units": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "customer_mode": {
+          "type": "string"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "origin_address": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "line_1": {
+              "type": "string"
+            },
+            "line_2": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "country_code": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "destination_address": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "line_1": {
+              "type": "string"
+            },
+            "line_2": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "country": {
+              "type": "string"
+            },
+            "country_code": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "customer": {
+          "type": "object",
+          "properties": {
+            "tms_id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "account_number": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "loads": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "load_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "charges": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "line_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "total": {
+                "type": "object",
+                "properties": {
+                  "amount": {
+                    "type": "string"
+                  },
+                  "currency": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "quantity": {
+                "type": "string"
+              },
+              "rate": {
+                "type": "string"
+              },
+              "rate_qualifier": {
+                "type": "string"
+              },
+              "type_code": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "shipped_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "class_name": {
+                "type": "string"
+              },
+              "item_type": {
+                "type": "string"
+              },
+              "nmfc": {
+                "type": "string"
+              },
+              "hazardous_material": {
+                "type": "boolean"
+              },
+              "quantity": {
+                "type": "string"
+              },
+              "weight": {
+                "anyOf": [
+                  {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "amount": {
+                          "type": "string"
+                        },
+                        "units": {
+                          "type": "string"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "amount": {
+                        "type": "string"
+                      },
+                      "units": {
+                        "type": "string"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "width": {
+                "type": "string"
+              },
+              "height": {
+                "type": "string"
+              },
+              "length": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "shipment_tms_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "customer_tms_id": {
+          "type": "string"
+        },
+        "load_tms_id": {
+          "type": "string"
+        },
+        "pickup_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "delivery_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "picks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EmbeddedStop"
+          }
+        },
+        "drops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EmbeddedStop"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "tms_id"
+          ]
+        },
+        {
+          "required": [
+            "shipment_tms_id"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Invoice_tp": {
+      "type": "object",
+      "properties": {
+        "ExternalInvoiceKey": {
+          "type": "string"
+        },
+        "ExternalPayeeKey": {
+          "type": "string"
+        },
+        "ExternalLoadKey": {
+          "type": "string"
+        },
+        "InvoiceImportedStatusId": {
+          "type": "number"
+        },
+        "InvoiceNo": {
+          "type": "string"
+        },
+        "ReferenceNo": {
+          "type": "string"
+        },
+        "GrossAmount": {
+          "type": "number"
+        },
+        "PayorAdjustmentAmount": {
+          "type": "number"
+        },
+        "NetAmount": {
+          "type": "number"
+        },
+        "DueDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "ApprovedDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "Term": {
+          "type": "string"
+        },
+        "StatusNote": {
+          "type": "string"
+        },
+        "Division": {
+          "type": "string"
+        },
+        "LineItems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Amount": {
+                "type": "number"
+              },
+              "Description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "AdditionalData": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Field": {
+                "type": "string"
+              },
+              "Value": {
+                "type": "string"
+              },
+              "Type": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ExternalInvoiceKey",
+        "ExternalPayeeKey",
+        "InvoiceImportedStatusId",
+        "InvoiceNo",
+        "ReferenceNo",
+        "NetAmount",
+        "DueDate",
+        "ApprovedDate"
+      ]
+    }
+  }
+}

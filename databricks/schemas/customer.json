@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "customer": {
+      "type": "object",
+      "properties": {
+        "customer_tms_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "billing_address": {
+          "$ref": "#/$defs/PartialAddress"
+        },
+        "primary_contact": {
+          "type": "string"
+        },
+        "contact_emails": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "email"
+          }
+        },
+        "phone_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "customer_tms_id",
+        "name"
+      ]
+    }
+  }
+}

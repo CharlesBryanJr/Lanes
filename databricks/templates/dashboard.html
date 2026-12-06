@@ -1,0 +1,75 @@
+{% extends "carriers.html" %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_styles %}
+<style>
+  .dashboard-section { margin-block: 1.75rem; }
+  .dashboard-section h2 { margin-bottom: .7rem; }
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: .7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .dashboard-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    gap: .35rem .75rem;
+    height: 100%;
+    min-height: 5.5rem;
+    padding: .9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: .65rem;
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .dashboard-card:hover {
+    border-color: var(--accent);
+    background: var(--subtle);
+  }
+  .dashboard-card-title { font-weight: 650; }
+  .dashboard-card-arrow { color: var(--accent); }
+  .dashboard-card-description { font-size: .875rem; color: var(--muted); }
+</style>
+{% endblock %}
+{% block content %}
+<main>
+  <h1>Dashboard</h1>
+  {% for section, heading, links in (
+    ('integration', 'Triumph integration', (
+      ('/triumph-auth', 'Triumph Auth', 'Test the connection to Triumph sandbox.'),
+      ('/request-dispositions', 'Request Dispositions', 'Look up responses using saved request IDs.')
+    )),
+    ('dispatch', 'Dispatch', (
+      ('/carriers', 'Carriers', 'Search, add, and edit carrier records.'),
+      ('/loads', 'Loads', 'Manage loads and their carrier assignments.'),
+      ('/shipments', 'Shipments', 'Manage shipment records and references.')
+    )),
+    ('records', 'Triumph records', (
+      ('/transmissions', 'Transmissions', 'Retrieve updates and attached document metadata.'),
+      ('/paperwork-submissions', 'Paperwork Submissions', 'Retrieve and save paperwork submissions.'),
+      ('/carrier-invoices', 'Carrier Invoices', 'Review and send invoices to sandbox.'),
+      ('/payouts', 'Payouts', 'Query payouts by date range and division.'),
+      ('/invoice-drafts', 'Invoice Drafts', 'Query invoice drafts, invoices, and advances.')
+    ))
+  ) %}
+  <section class="dashboard-section" aria-labelledby="{{ section }}-heading">
+    <h2 id="{{ section }}-heading">{{ heading }}</h2>
+    <ul class="dashboard-grid" role="list">
+      {% for path, label, description in links %}
+      <li>
+        <a class="dashboard-card" href="{{ path }}">
+          <span class="dashboard-card-title">{{ label }}</span>
+          <span class="dashboard-card-arrow" aria-hidden="true">→</span>
+          <span class="dashboard-card-description">{{ description }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
+</main>
+{% endblock %}

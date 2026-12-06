@@ -1,0 +1,33 @@
+{
+  "results_per_page": 20,
+  "current_page": 1,
+  "page_count": 1,
+  "transmissions": [
+    {
+      "type": "load_documents_attached_v1",
+      "transmission_id": 110716452,
+      "created_at": "2022-08-19T16:03:39Z",
+      "load_documents": [
+        {
+          "id": 701718018,
+          "type": "billOfLading",
+          "hubtran_type_name": "Bill of Lading",
+          "proof_of_delivery": false,
+          "url": "http://api.hubtran.com/downloads/documents/40cefc98-e17e-4650-b1d7-afaa072989a6",
+          "received_at": "2022-01-18T19:33:28.463Z",
+          "fingerprint": "7ab245a0f96e09a30b48558d09447b83688725e0",
+          "pages": [
+            {
+              "png_url": "http://api.hubtran.com/downloads/documents/40cefc98-e17e-4650-b1d7-afaa072989a6/pages/726379928.png"
+            }
+          ],
+          "load": {"external_id": "000001", "scraped_carrier_invoice": {}},
+          "submission": {"id": 123, "external_id": "submission-external-id"},
+          "shipments": [],
+          "carrier": {"external_id": "76"},
+          "visibility": {"carrier": true, "customer": true}
+        }
+      ]
+    }
+  ]
+}

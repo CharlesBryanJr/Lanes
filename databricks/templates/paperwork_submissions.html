@@ -1,0 +1,134 @@
+{% extends "carriers.html" %}
+{% set paperwork_page = not transmissions_page %}
+{% set feed_title = 'Transmissions' if transmissions_page else 'Paperwork submissions' %}
+{% block page_title %}{{ feed_title }}{% endblock %}
+{% block content %}
+<main>
+  <div class="page-heading"><h1>{{ feed_title }}</h1></div>
+  <p id="status" role="status"></p>
+  <section class="panel" aria-labelledby="result-title">
+    <div class="panel-heading">
+      <h2 id="result-title">Retrieved {{ "transmissions" if transmissions_page else "submissions" }}</h2>
+      <div>
+        <button type="button" class="primary" id="retrieve">Retrieve and save to Lakebase</button>
+        <button type="button" id="sample">Load sample response</button>
+        <button type="button" id="save-sample" hidden>Save sample to Lakebase</button>
+      </div>
+    </div>
+    <div class="table-wrap" role="region" aria-labelledby="result-title" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            {% if transmissions_page %}
+            <th scope="col">Transmission ID</th>
+            <th scope="col">Type</th>
+            <th scope="col">Direction</th>
+            <th scope="col">Load TMS ID</th>
+            <th scope="col">Transmitted at</th>
+            <th scope="col">Load documents</th>
+            {% else %}
+            <th scope="col">Submission ID</th>
+            <th scope="col">Document type</th>
+            <th scope="col">Document reference</th>
+            <th scope="col">Load TMS ID</th>
+            <th scope="col">Shipment TMS ID</th>
+            <th scope="col">Submitted at</th>
+            <th scope="col">Status</th>
+            {% endif %}
+          </tr>
+        </thead>
+        <tbody id="results"></tbody>
+      </table>
+    </div>
+    {% if transmissions_page %}
+    <div class="form-actions">
+      <button type="button" id="previous-page" hidden>Previous page</button>
+      <button type="button" id="next-page" hidden>Next page</button>
+    </div>
+    {% endif %}
+  </section>
+</main>
+<script type="module">
+  const status = document.getElementById('status');
+  const results = document.getElementById('results');
+  const retrieve = document.getElementById('retrieve');
+  const sample = document.getElementById('sample');
+  const saveSample = document.getElementById('save-sample');
+  const isTransmission = {{ (transmissions_page or false) | tojson }};
+  const title = {{ (feed_title | lower) | tojson }};
+  const endpoint = isTransmission ? '/api/transmissions' : '/api/paperwork-submissions';
+  const columns = isTransmission
+    ? ['transmission_id', 'record_type', 'direction', 'record_tms_id', 'transmitted_at']
+    : ['submission_id', 'document_type', 'document_reference', 'load_tms_id',
+      'shipment_tms_id', 'submitted_at', 'status'];
+  const previous = document.getElementById('previous-page');
+  const next = document.getElementById('next-page');
+  let currentPage;
+
+  function showDocuments(cell, documents) {
+    if (!documents?.length) {
+      cell.textContent = '0';
+      return;
+    }
+    const disclosure = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = `${documents.length} document(s)`;
+    const metadata = document.createElement('pre');
+    metadata.textContent = JSON.stringify(documents, null, 2);
+    disclosure.append(summary, metadata);
+    cell.append(disclosure);
+  }
+
+  async function showRecords(source, page, persist = false) {
+    const controls = [retrieve, sample, saveSample, previous, next];
+    for (const control of controls) {
+      if (control) control.disabled = true;
+    }
+    status.textContent = persist ? `Saving ${title} to Lakebase…` : `Loading ${title}…`;
+    try {
+      const params = page ? `?page=${page}` : '';
+      const response = await fetch(`${endpoint}/${source}${params}`, persist ? {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}',
+      } : undefined);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || `Could not load ${title}.`);
+      results.replaceChildren();
+      for (const record of data.records) {
+        const row = results.insertRow();
+        for (const field of columns) row.insertCell().textContent = record[field] ?? '—';
+        if (isTransmission) showDocuments(row.insertCell(), record.load_documents);
+      }
+      const label = source === 'sample' ? 'Sample response' : 'API response';
+      saveSample.hidden = source !== 'sample' || persist || !data.records.length;
+      if (isTransmission) {
+        currentPage = data.current_page;
+        previous.hidden = source === 'sample' || currentPage <= 1;
+        next.hidden = source === 'sample' || currentPage >= data.page_count;
+        status.textContent = data.page_count
+          ? `${label} returned ${data.records.length} transmission(s). Page ${currentPage} of ${data.page_count}.`
+          : `${label} returned no transmissions.`;
+      } else {
+        status.textContent = `${label} returned ${data.records.length} submission(s) from ${data.updates_read} update(s). ${data.updates_skipped} update(s) contained no submission.`;
+      }
+      if (data.saved) {
+        const { inserted, updated, unchanged } = data.saved;
+        status.textContent += ` Lakebase: ${inserted} inserted, ${updated} updated, ${unchanged} unchanged.`;
+      }
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      for (const control of controls) {
+        if (control) control.disabled = false;
+      }
+    }
+  }
+
+  retrieve.onclick = () => showRecords('retrieve', undefined, true);
+  sample.onclick = () => showRecords('sample');
+  saveSample.onclick = () => showRecords('sample', undefined, true);
+  if (isTransmission) {
+    previous.onclick = () => showRecords('retrieve', currentPage - 1, true);
+    next.onclick = () => showRecords('retrieve', currentPage + 1, true);
+  }
+</script>
+{% endblock %}

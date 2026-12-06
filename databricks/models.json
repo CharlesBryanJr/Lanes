@@ -1,0 +1,2459 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AdditionalData": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "type": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Address": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "line_1": {
+          "type": "string"
+        },
+        "line_2": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Carrier": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "active": {
+          "type": "string"
+        },
+        "tms_id": {
+          "type": "string"
+        },
+        "held": {
+          "type": "boolean"
+        },
+        "quickpay_allowed": {
+          "type": "boolean"
+        },
+        "days_to_pay": {
+          "type": "number"
+        },
+        "alternate_id": {
+          "type": "string"
+        },
+        "dba_name": {
+          "type": "string"
+        },
+        "primary_contact": {
+          "type": "string"
+        },
+        "payment_strategy": {
+          "type": "string"
+        },
+        "status_note": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string"
+        },
+        "default_payout_term_code": {
+          "type": "string"
+        },
+        "assigned_factor_id": {
+          "type": "string"
+        },
+        "ein": {
+          "type": "string"
+        },
+        "mc_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "dot_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "scacs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "contact_emails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "phone_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fax_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "additional_data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "type": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "company_address": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "line_1": {
+              "type": "string"
+            },
+            "line_2": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "remit_address": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "line_1": {
+              "type": "string"
+            },
+            "line_2": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "carrier": {
+      "type": "object",
+      "properties": {
+        "ExternalPayeeKey": {
+          "type": "string"
+        },
+        "CompanyName": {
+          "type": "string"
+        },
+        "MCNumber": {
+          "type": "string"
+        },
+        "DOTNumber": {
+          "type": "string"
+        },
+        "Scac": {
+          "type": "string"
+        },
+        "Addr1": {
+          "type": "string"
+        },
+        "Addr2": {
+          "type": "string"
+        },
+        "City": {
+          "type": "string"
+        },
+        "State": {
+          "type": "string"
+        },
+        "PostalCode": {
+          "type": "string"
+        },
+        "Country": {
+          "type": "string"
+        },
+        "PrimaryContact": {
+          "type": "string"
+        },
+        "PhoneNumber": {
+          "type": "string"
+        },
+        "PrimaryEmail": {
+          "type": "string"
+        },
+        "RemitName": {
+          "type": "string"
+        },
+        "RemitAddr1": {
+          "type": "string"
+        },
+        "RemitAddr2": {
+          "type": "string"
+        },
+        "RemitCity": {
+          "type": "string"
+        },
+        "RemitState": {
+          "type": "string"
+        },
+        "RemitPostalCode": {
+          "type": "string"
+        },
+        "RemitCountry": {
+          "type": "string"
+        },
+        "RelationshipCategory": {
+          "type": "string"
+        },
+        "Division": {
+          "type": "string"
+        },
+        "DefaultPayoutTermCode": {
+          "type": "string"
+        },
+        "DisablePayee": {
+          "type": "boolean"
+        },
+        "AltPhoneNumbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "FaxNumber": {
+          "type": "string"
+        },
+        "AltEmails": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "IsQuickPayAllowed": {
+          "type": "boolean"
+        },
+        "AdditionalData": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Field": {
+                "type": "string"
+              },
+              "Value": {
+                "type": "string"
+              },
+              "Type": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "StatusNote": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ExternalPayeeKey",
+        "CompanyName",
+        "MCNumber",
+        "DOTNumber",
+        "Addr1",
+        "City",
+        "State",
+        "PostalCode",
+        "Country",
+        "PrimaryContact",
+        "PhoneNumber",
+        "PrimaryEmail",
+        "RemitName",
+        "RemitAddr1",
+        "RemitCity",
+        "RemitState",
+        "RemitPostalCode",
+        "DefaultPayoutTermCode",
+        "FaxNumber"
+      ]
+    },
+    "credit_note": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "carrier_tms_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "reference_number": {
+          "type": "string"
+        },
+        "gross_amount": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "credit_date": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "currency_type": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "invoice_number": {
+          "type": "string"
+        },
+        "apply_to_keys": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "import_group_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "DistanceWithUnit": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string"
+        },
+        "units": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Draft_tp": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "draft_date_time": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "string"
+        },
+        "invoice_count": {
+          "type": "number"
+        },
+        "invoices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "payor_term_fee": {
+                "type": "string"
+              },
+              "carrier_term_fees_to_payor": {
+                "type": "string"
+              },
+              "carrier_term_fees_to_triumph": {
+                "type": "string"
+              },
+              "scheduled_draft_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "actual_draft_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "editable": {
+                "type": "boolean"
+              },
+              "amounts_editable": {
+                "type": "boolean"
+              },
+              "term_fees_refunded": {
+                "type": "boolean"
+              },
+              "invoice_draft_id": {
+                "type": "string"
+              },
+              "currency_type": {
+                "type": "string"
+              },
+              "division": {
+                "type": "string"
+              },
+              "line_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "description": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "tms_id": {
+                "type": "string"
+              },
+              "invoice_status": {
+                "type": "string"
+              },
+              "status_note": {
+                "type": "string"
+              },
+              "payor_code": {
+                "type": "string"
+              },
+              "carrier_tms_id": {
+                "type": "string"
+              },
+              "load_tms_id": {
+                "type": "string"
+              },
+              "payor_company_name": {
+                "type": "string"
+              },
+              "carrier_company_name": {
+                "type": "string"
+              },
+              "factor_company_name": {
+                "type": "string"
+              },
+              "reference_number": {
+                "type": "string"
+              },
+              "invoice_number": {
+                "type": "string"
+              },
+              "quickpay": {
+                "type": "boolean"
+              },
+              "payout_term_code": {
+                "type": "string"
+              },
+              "gross_amount": {
+                "type": "string"
+              },
+              "adjustment_amount": {
+                "type": "string"
+              },
+              "term_fee_amount": {
+                "type": "string"
+              },
+              "net_amount": {
+                "type": "string"
+              },
+              "payor_net_amount": {
+                "type": "string"
+              },
+              "uploaded_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "approved_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "scheduled_payment_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "actual_paid_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "payout_destination": {
+                "type": "string"
+              },
+              "payout_confirmation_code": {
+                "type": "string"
+              },
+              "payout_id": {
+                "type": "string"
+              },
+              "last_modified_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "term_selected_by_carrier": {
+                "type": "boolean"
+              },
+              "bank_account_tms_id": {
+                "type": "string"
+              },
+              "payout_transaction_code": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "credit_note_count": {
+          "type": "number"
+        },
+        "credit_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "division": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmbeddedShipment": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "shipment_id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmbeddedShippedItem": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "class_name": {
+          "type": "string"
+        },
+        "item_type": {
+          "type": "string"
+        },
+        "nmfc": {
+          "type": "string"
+        },
+        "hazardous_material": {
+          "type": "boolean"
+        },
+        "quantity": {
+          "type": "string"
+        },
+        "weight": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "string"
+              },
+              "units": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "width": {
+          "type": "string"
+        },
+        "height": {
+          "type": "string"
+        },
+        "length": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "EmbeddedStop": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "shipment_tms_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "address": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "line_1": {
+              "type": "string"
+            },
+            "line_2": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "country_code": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "carrier_invoice": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "carrier_tms_id": {
+          "type": "string"
+        },
+        "load_tms_id": {
+          "type": "string"
+        },
+        "imported_status": {
+          "type": "string"
+        },
+        "invoice_number": {
+          "type": "string"
+        },
+        "reference_number": {
+          "type": "string"
+        },
+        "gross_amount": {
+          "type": "string"
+        },
+        "payor_adjustment_amount": {
+          "type": "string"
+        },
+        "referral_additional_fee_amount": {
+          "type": "string"
+        },
+        "net_amount": {
+          "type": "string"
+        },
+        "approved_date": {
+          "type": "string"
+        },
+        "due_date": {
+          "type": "string"
+        },
+        "approved_date_locked": {
+          "type": "boolean"
+        },
+        "term": {
+          "type": "string"
+        },
+        "bank_account_tms_id": {
+          "type": "string"
+        },
+        "currency_type": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "term_category_code": {
+          "type": "string"
+        },
+        "status_note": {
+          "type": "string"
+        },
+        "import_group_id": {
+          "type": "string"
+        },
+        "line_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "amount": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additional_data": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "drafts": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "draft_date_time": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "string"
+        },
+        "invoice_count": {
+          "type": "number"
+        },
+        "invoices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "payor_term_fee": {
+                "type": "string"
+              },
+              "carrier_term_fees_to_payor": {
+                "type": "string"
+              },
+              "carrier_term_fees_to_triumph": {
+                "type": "string"
+              },
+              "scheduled_draft_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "actual_draft_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "editable": {
+                "type": "boolean"
+              },
+              "amounts_editable": {
+                "type": "boolean"
+              },
+              "term_fees_refunded": {
+                "type": "boolean"
+              },
+              "invoice_draft_id": {
+                "type": "string"
+              },
+              "currency_type": {
+                "type": "string"
+              },
+              "division": {
+                "type": "string"
+              },
+              "line_items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "description": {
+                      "type": "string"
+                    },
+                    "amount": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "references": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "field": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "tms_id": {
+                "type": "string"
+              },
+              "invoice_status": {
+                "type": "string"
+              },
+              "status_note": {
+                "type": "string"
+              },
+              "payor_code": {
+                "type": "string"
+              },
+              "carrier_tms_id": {
+                "type": "string"
+              },
+              "load_tms_id": {
+                "type": "string"
+              },
+              "payor_company_name": {
+                "type": "string"
+              },
+              "carrier_company_name": {
+                "type": "string"
+              },
+              "factor_company_name": {
+                "type": "string"
+              },
+              "reference_number": {
+                "type": "string"
+              },
+              "invoice_number": {
+                "type": "string"
+              },
+              "quickpay": {
+                "type": "boolean"
+              },
+              "payout_term_code": {
+                "type": "string"
+              },
+              "gross_amount": {
+                "type": "string"
+              },
+              "adjustment_amount": {
+                "type": "string"
+              },
+              "term_fee_amount": {
+                "type": "string"
+              },
+              "net_amount": {
+                "type": "string"
+              },
+              "payor_net_amount": {
+                "type": "string"
+              },
+              "uploaded_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "approved_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "scheduled_payment_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "actual_paid_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "payout_destination": {
+                "type": "string"
+              },
+              "payout_confirmation_code": {
+                "type": "string"
+              },
+              "payout_id": {
+                "type": "string"
+              },
+              "last_modified_date": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              },
+              "term_selected_by_carrier": {
+                "type": "boolean"
+              },
+              "bank_account_tms_id": {
+                "type": "string"
+              },
+              "payout_transaction_code": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "credit_note_count": {
+          "type": "number"
+        },
+        "credit_notes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/credit_note"
+          }
+        },
+        "division": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Invoice_tp": {
+      "type": "object",
+      "properties": {
+        "ExternalInvoiceKey": {
+          "type": "string"
+        },
+        "ExternalPayeeKey": {
+          "type": "string"
+        },
+        "ExternalLoadKey": {
+          "type": "string"
+        },
+        "InvoiceImportedStatusId": {
+          "type": "number"
+        },
+        "InvoiceNo": {
+          "type": "string"
+        },
+        "ReferenceNo": {
+          "type": "string"
+        },
+        "GrossAmount": {
+          "type": "number"
+        },
+        "PayorAdjustmentAmount": {
+          "type": "number"
+        },
+        "NetAmount": {
+          "type": "number"
+        },
+        "DueDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "ApprovedDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "Term": {
+          "type": "string"
+        },
+        "StatusNote": {
+          "type": "string"
+        },
+        "Division": {
+          "type": "string"
+        },
+        "LineItems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Amount": {
+                "type": "number"
+              },
+              "Description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "AdditionalData": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Field": {
+                "type": "string"
+              },
+              "Value": {
+                "type": "string"
+              },
+              "Type": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ExternalInvoiceKey",
+        "ExternalPayeeKey",
+        "InvoiceImportedStatusId",
+        "InvoiceNo",
+        "ReferenceNo",
+        "NetAmount",
+        "DueDate",
+        "ApprovedDate"
+      ]
+    },
+    "LineItem": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Load": {
+      "type": "object",
+      "properties": {
+        "tms_id": {
+          "type": "string"
+        },
+        "load_id": {
+          "type": "string"
+        },
+        "carrier_tms_id": {
+          "type": "string"
+        },
+        "canonical_status": {
+          "type": "string"
+        },
+        "total_charges": {
+          "type": "object",
+          "properties": {
+            "carrier_amount": {
+              "type": "string"
+            },
+            "customer_amount": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "remaining_charges": {
+          "type": "object",
+          "properties": {
+            "carrier_amount": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "distance": {
+          "type": "object",
+          "properties": {
+            "amount": {
+              "type": "string"
+            },
+            "units": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "quantity": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string"
+        },
+        "tms_created_at": {
+          "type": "string"
+        },
+        "tms_updated_at": {
+          "type": "string"
+        },
+        "target_ship_start": {
+          "type": "string"
+        },
+        "target_ship_end": {
+          "type": "string"
+        },
+        "actual_shipped_at": {
+          "type": "string"
+        },
+        "target_delivery_start": {
+          "type": "string"
+        },
+        "target_delivery_end": {
+          "type": "string"
+        },
+        "actual_delivered_at": {
+          "type": "string"
+        },
+        "origin_address": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "line_1": {
+              "type": "string"
+            },
+            "line_2": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "country_code": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "destination_address": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "line_1": {
+              "type": "string"
+            },
+            "line_2": {
+              "type": "string"
+            },
+            "city": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string"
+            },
+            "postal_code": {
+              "type": "string"
+            },
+            "country_code": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "picks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "shipment_tms_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "line_1": {
+                    "type": "string"
+                  },
+                  "line_2": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "postal_code": {
+                    "type": "string"
+                  },
+                  "country_code": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "drops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "shipment_tms_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "address": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "line_1": {
+                    "type": "string"
+                  },
+                  "line_2": {
+                    "type": "string"
+                  },
+                  "city": {
+                    "type": "string"
+                  },
+                  "state": {
+                    "type": "string"
+                  },
+                  "postal_code": {
+                    "type": "string"
+                  },
+                  "country_code": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "require_pod": {
+          "type": "boolean"
+        },
+        "require_weight_ticket": {
+          "type": "boolean"
+        },
+        "require_customer_rate_confirmation": {
+          "type": "boolean"
+        },
+        "require_originals": {
+          "type": "boolean"
+        },
+        "pro_number": {
+          "type": "string"
+        },
+        "brokered": {
+          "type": "boolean"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "freight_class": {
+          "type": "string"
+        },
+        "memo": {
+          "type": "string"
+        },
+        "delivery_number": {
+          "type": "string"
+        },
+        "ppe": {
+          "type": "string"
+        },
+        "quote_number": {
+          "type": "string"
+        },
+        "load_note": {
+          "type": "string"
+        },
+        "payables_note": {
+          "type": "string"
+        },
+        "quickpay": {
+          "type": "boolean"
+        },
+        "days_to_pay": {
+          "type": "number"
+        },
+        "office": {
+          "type": "string"
+        },
+        "sales_rep": {
+          "type": "string"
+        },
+        "business_unit": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string"
+        },
+        "blind": {
+          "type": "boolean"
+        },
+        "shipped_items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "class_name": {
+                "type": "string"
+              },
+              "item_type": {
+                "type": "string"
+              },
+              "nmfc": {
+                "type": "string"
+              },
+              "hazardous_material": {
+                "type": "boolean"
+              },
+              "quantity": {
+                "type": "string"
+              },
+              "weight": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "string"
+                    },
+                    "units": {
+                      "type": "string"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "width": {
+                "type": "string"
+              },
+              "height": {
+                "type": "string"
+              },
+              "length": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "shipments": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tms_id": {
+                "type": "string"
+              },
+              "shipment_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "weight": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "string"
+              },
+              "units": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "equipment_type": {
+          "type": "string"
+        },
+        "volume": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "amount": {
+                "type": "string"
+              },
+              "units": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "load_description": {
+          "type": "string"
+        },
+        "is_ltl": {
+          "type": "boolean"
+        },
+        "assigned_tractor_number": {
+          "type": "string"
+        },
+        "assigned_trailer_number": {
+          "type": "string"
+        },
+        "division": {
+          "type": "string"
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "network_submission": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document_requirements": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "document_requirements": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "LoadReference": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LoadRemainingCharges": {
+      "type": "object",
+      "properties": {
+        "carrier_amount": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "LoadTotalCharges": {
+      "type": "object",
+      "properties": {
+        "carrier_amount": {
+          "type": "string"
+        },
+        "customer_amount": {
+          "type": "string"
+        },
+        "currency": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "load": {
+      "type": "object",
+      "properties": {
+        "ExternalLoadKey": {
+          "type": "string"
+        },
+        "ExternalPayeeKey": {
+          "type": "string"
+        },
+        "LoadStatusId": {
+          "type": "number"
+        },
+        "ReferenceNo": {
+          "type": "string"
+        },
+        "PickupDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "OriginName": {
+          "type": "string"
+        },
+        "OriginAddress1": {
+          "type": "string"
+        },
+        "OriginAddress2": {
+          "type": "string"
+        },
+        "OriginCity": {
+          "type": "string"
+        },
+        "OriginState": {
+          "type": "string"
+        },
+        "OriginPostalCode": {
+          "type": "string"
+        },
+        "OriginCountry": {
+          "type": "string"
+        },
+        "DeliveryDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        },
+        "DestinationConsignee": {
+          "type": "string"
+        },
+        "DestinationAddress1": {
+          "type": "string"
+        },
+        "DestinationAddress2": {
+          "type": "string"
+        },
+        "DestinationCity": {
+          "type": "string"
+        },
+        "DestinationState": {
+          "type": "string"
+        },
+        "DestinationPostalCode": {
+          "type": "string"
+        },
+        "DestinationCountry": {
+          "type": "string"
+        },
+        "Distance": {
+          "type": "number"
+        },
+        "DistanceUnits": {
+          "type": "number"
+        },
+        "TotalWeight": {
+          "type": "number"
+        },
+        "WeightUnitTypeId": {
+          "type": "number"
+        },
+        "EquipmentType": {
+          "type": "number"
+        },
+        "Volume": {
+          "type": "number"
+        },
+        "VolumeUnits": {
+          "type": "number"
+        },
+        "LoadDescription": {
+          "type": "string"
+        },
+        "LTLFlag": {
+          "type": "boolean"
+        },
+        "AssignedTractorNumber": {
+          "type": "string"
+        },
+        "AssignedTrailerNumber": {
+          "type": "string"
+        },
+        "Division": {
+          "type": "string"
+        },
+        "LineItems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ChargeTypeId": {
+                "type": "number"
+              },
+              "Description": {
+                "type": "string"
+              },
+              "Amount": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false,
+            "required": [
+              "ChargeTypeId",
+              "Description",
+              "Amount"
+            ]
+          }
+        },
+        "AdditionalData": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Field": {
+                "type": "string"
+              },
+              "Value": {
+                "type": "string"
+              },
+              "Type": {
+                "type": "number"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "Stops": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "Consignee": {
+                "type": "string"
+              },
+              "Sequence": {
+                "type": "string"
+              },
+              "Address1": {
+                "type": "string"
+              },
+              "Address2": {
+                "type": "string"
+              },
+              "City": {
+                "type": "string"
+              },
+              "State": {
+                "type": "string"
+              },
+              "PostalCode": {
+                "type": "string"
+              },
+              "Country": {
+                "type": "string"
+              },
+              "StopDeliveryDate": {
+                "type": "string",
+                "anyOf": [
+                  {
+                    "format": "date"
+                  },
+                  {
+                    "format": "date-time"
+                  }
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "ExpectedDeliveryDate": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "ExternalLoadKey",
+        "ExternalPayeeKey",
+        "LoadStatusId",
+        "ReferenceNo",
+        "PickupDate",
+        "OriginName",
+        "OriginAddress1",
+        "OriginCity",
+        "OriginState",
+        "OriginPostalCode",
+        "DeliveryDate",
+        "DestinationConsignee",
+        "DestinationAddress1",
+        "DestinationCity",
+        "DestinationState",
+        "DestinationPostalCode"
+      ]
+    },
+    "NetworkSubmissionDocumentType": {
+      "type": "object",
+      "properties": {
+        "document_requirements": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "NetworkSubmissionLoadConfig": {
+      "type": "object",
+      "properties": {
+        "document_requirements": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "document_requirements": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "PartialAddress": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "line_1": {
+          "type": "string"
+        },
+        "line_2": {
+          "type": "string"
+        },
+        "city": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "postal_code": {
+          "type": "string"
+        },
+        "country_code": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "Reference": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "VolumeWithUnit": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string"
+        },
+        "units": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "WeightWithUnit": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "string"
+        },
+        "units": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "postMessage": {
+      "type": "object",
+      "properties": {
+        "item": {
+          "type": "string"
+        },
+        "restaurant": {
+          "type": "string"
+        },
+        "review": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "creator": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "selectedFile": {
+          "type": "string"
+        },
+        "likes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "comments": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "anyOf": [
+            {
+              "format": "date"
+            },
+            {
+              "format": "date-time"
+            }
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "user": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "email"
+      ]
+    },
+    "customer": {
+      "type": "object",
+      "properties": {
+        "customer_tms_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "billing_address": {
+          "$ref": "#/$defs/PartialAddress"
+        },
+        "primary_contact": {
+          "type": "string"
+        },
+        "contact_emails": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "email"
+          }
+        },
+        "phone_numbers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "customer_tms_id",
+        "name"
+      ]
+    },
+    "shipment": {
+      "type": "object",
+      "properties": {
+        "shipment_tms_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "customer_tms_id": {
+          "type": "string"
+        },
+        "load_tms_id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "origin_address": {
+          "$ref": "#/$defs/PartialAddress"
+        },
+        "destination_address": {
+          "$ref": "#/$defs/PartialAddress"
+        },
+        "pickup_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "delivery_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "picks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EmbeddedStop"
+          }
+        },
+        "drops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EmbeddedStop"
+          }
+        },
+        "shipped_items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EmbeddedShippedItem"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LoadReference"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "shipment_tms_id"
+      ]
+    },
+    "paperwork_submissions": {
+      "type": "object",
+      "properties": {
+        "submission_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "load_tms_id": {
+          "type": "string"
+        },
+        "shipment_tms_id": {
+          "type": "string"
+        },
+        "document_type": {
+          "type": "string",
+          "enum": [
+            "invoice",
+            "rate_confirmation",
+            "bill_of_lading",
+            "lumper",
+            "other"
+          ]
+        },
+        "file_name": {
+          "type": "string"
+        },
+        "document_reference": {
+          "type": "string"
+        },
+        "submitted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "submission_id",
+        "document_type"
+      ]
+    },
+    "customer_invoice": {
+      "type": "object",
+      "properties": {
+        "invoice_number": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "customer_tms_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "load_tms_id": {
+          "type": "string"
+        },
+        "shipment_tms_id": {
+          "type": "string"
+        },
+        "reference_number": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "issue_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "due_date": {
+          "type": "string",
+          "format": "date"
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "gross_amount": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "net_amount": {
+          "type": "string",
+          "pattern": "^-?[0-9]+(\\.[0-9]+)?$"
+        },
+        "line_items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/LineItem"
+          }
+        },
+        "references": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reference"
+          }
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "invoice_number",
+        "customer_tms_id"
+      ]
+    },
+    "factor": {
+      "type": "object",
+      "properties": {
+        "factor_tms_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "primary_contact": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "remit_address": {
+          "$ref": "#/$defs/PartialAddress"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "factor_tms_id",
+        "name"
+      ]
+    },
+    "transmission": {
+      "type": "object",
+      "properties": {
+        "transmission_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "inbound",
+            "outbound"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        },
+        "reference_number": {
+          "type": "string"
+        },
+        "record_type": {
+          "type": "string"
+        },
+        "record_tms_id": {
+          "type": "string"
+        },
+        "transmitted_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "transmission_id",
+        "direction"
+      ]
+    }
+  }
+}

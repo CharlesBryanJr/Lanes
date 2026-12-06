@@ -1,0 +1,102 @@
+{% extends "carriers.html" %}
+{% set payment_query_page = true %}
+{% block page_title %}{{ report.title }}{% endblock %}
+{% block content %}
+<main>
+  <div class="page-heading"><h1>{{ report.title }}</h1></div>
+  <section class="panel" aria-labelledby="query-title">
+    <div class="panel-heading"><h2 id="query-title">Query filters</h2></div>
+    <form id="query-form">
+      <div class="fields load-core">
+        <label>From, with timezone
+          <input name="{{ report.date_prefix }}_date_from" required placeholder="2020-03-17T22:47:39.030Z">
+        </label>
+        <label>To, with timezone
+          <input name="{{ report.date_prefix }}_date_to" required placeholder="2020-03-18T22:47:39.030Z">
+        </label>
+        <label>Division <input name="division"></label>
+      </div>
+      <div class="form-actions">
+        <button class="primary" id="query">Query and save to Lakebase</button>
+        <button type="button" id="sample">Load sample response</button>
+        <button type="button" id="save-sample" hidden>Save sample to Lakebase</button>
+      </div>
+    </form>
+  </section>
+  <p id="status" role="status"></p>
+  <section class="panel" aria-labelledby="results-title">
+    <div class="panel-heading"><h2 id="results-title">Results</h2></div>
+    <div class="table-wrap" role="region" aria-labelledby="results-title" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">ID</th><th scope="col">Date</th><th scope="col">Amount</th><th scope="col">Division</th><th scope="col">Details</th></tr></thead>
+        <tbody id="query-results"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<script type="module">
+  const report = {{ report_name | tojson }};
+  const prefix = {{ report.date_prefix | tojson }};
+  const exampleDates = {{ report.example_dates | tojson }};
+  const form = document.getElementById('query-form');
+  const status = document.getElementById('status');
+  const results = document.getElementById('query-results');
+  const controls = [...form.querySelectorAll('button')];
+  const sampleButton = document.getElementById('save-sample');
+
+  async function load(source, payload) {
+    controls.forEach(control => { control.disabled = true; });
+    status.textContent = 'Loading results…';
+    try {
+      const options = payload === undefined ? undefined : {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload),
+      };
+      const response = await fetch(`/api/payment-queries/${report}/${source}`, options);
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Could not load the report.');
+      results.replaceChildren();
+      for (const record of data.records) {
+        const row = results.insertRow();
+        for (const value of [record.payout_id ?? record.id, record.actual_paid_date ?? record.draft_date_time,
+          record.paid_amount ?? record.amount, record.division]) {
+          row.insertCell().textContent = value ?? '—';
+        }
+        const disclosure = document.createElement('details');
+        const title = document.createElement('summary');
+        title.textContent = 'View record';
+        const body = document.createElement('pre');
+        body.textContent = JSON.stringify(record, null, 2);
+        disclosure.append(title, body);
+        row.insertCell().append(disclosure);
+      }
+      sampleButton.hidden = source !== 'sample' || payload !== undefined || !data.records.length;
+      status.textContent = `${data.records.length} record(s) returned${Number.isInteger(data.total) ? ` of ${data.total}` : ''}.`;
+      if (data.saved) {
+        const { inserted, updated, unchanged } = data.saved;
+        status.textContent += ` Lakebase: ${inserted} inserted, ${updated} updated, ${unchanged} unchanged.`;
+      }
+    } catch (error) {
+      status.textContent = error.message;
+    } finally {
+      controls.forEach(control => { control.disabled = false; });
+    }
+  }
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const from = `${prefix}_date_from`;
+    const to = `${prefix}_date_to`;
+    load('retrieve', {
+      [from]: values.get(from).trim(), [to]: values.get(to).trim(),
+      division: values.get('division').trim() || null,
+    });
+  };
+  document.getElementById('sample').onclick = () => {
+    form.elements.namedItem(`${prefix}_date_from`).value = exampleDates[0];
+    form.elements.namedItem(`${prefix}_date_to`).value = exampleDates[1];
+    load('sample');
+  };
+  sampleButton.onclick = () => load('sample', {});
+</script>
+{% endblock %}
